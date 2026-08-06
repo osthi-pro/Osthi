@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osthi Pro - Sistema de Gestión de Cobranzas, Ventas y Logística Inteligente</title>
+    <!-- FAVICON OSTHI PRO -->
+    <link rel="icon" href="https://i.ibb.co/fVT1HXSr/Dise-o-sin-t-tulo-10.png" type="image/png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        darkbg: '#0b0f19',
+                        cardbg: 'rgba(30, 41, 59, 0.7)',
+                        borderglow: 'rgba(59, 130, 246, 0.2)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-border {
+            position: relative;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.5), rgba(168, 85, 247, 0.2));
+            padding: 1px;
+        }
+        .gradient-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.5);
+        }
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.7);
+        }
+        .glow-effect {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .pulse-badge {
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .faq-answer.open {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- LOGO OSTHI PRO -->
+            <a href="#" class="flex items-center gap-3 group">
+                
+                <!-- LOGO REAL -->
+                <img src="https://i.ibb.co/HDmPH7pk/Dise-o-sin-t-tulo-11.png" alt="Logo Osthi Pro" class="h-10 w-auto group-hover:scale-105 transition-transform duration-300">
+                
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
+                        OSTHI <span class="bg-blue-600 text-xs px-2 py-0.5 rounded-md font-bold tracking-wider text-white uppercase shadow-sm">PRO</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 tracking-wider font-semibold uppercase -mt-1">Gestión de Cobranzas</span>
+                </div>
+            </a>
+
+            <!-- NAV LINKS -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#funcionalidades" class="hover:text-blue-400 transition-colors">Funcionalidades</a>
+                <a href="#quienes-somos" class="hover:text-blue-400 transition-colors">Quiénes Somos</a>
+                <a href="#roles" class="hover:text-blue-400 transition-colors">Módulos</a>
+                <a href="#planes" class="hover:text-blue-400 transition-colors">Planes</a>
+                <a href="https://instagram.com/osthi.pro" target="_blank" class="hover:text-purple-400 transition-colors flex items-center gap-1">
+                    <i class="fa-brands fa-instagram text-lg"></i> @osthi.pro
+                </a>
+            </nav>
+
+            <!-- CTA HEADER -->
+            <div class="flex items-center gap-4">
+                <a href="https://osthi-pro.onrender.com/" target="_blank" class="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white transition-colors">
+                    Iniciar Sesión
+                </a>
+                <a href="https://osthi-pro.onrender.com/" target="_blank" class="gradient-btn px-5 py-2.5 rounded-xl text-sm font-bold text-white flex items-center gap-2 shadow-lg shadow-blue-500/20">
+                    <span>Probar Ahora</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Glow background elements -->
+        <div class="glow-effect top-10 left-1/2 -translate-x-1/2"></div>
+        <div class="glow-effect bottom-0 right-10 opacity-50"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- BADGE EN VIVO -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/80 border border-slate-700/80 mb-8 backdrop-blur-md">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 pulse-badge"></span>
+                    <span class="text-xs font-semibold text-slate-300">Plataforma SaaS Multi-Tenant #1 en Argentina y Latam</span>
+                </div>
+
+                <!-- MAIN HEADING -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white mb-6 leading-[1.1]">
+                    El Sistema Definitivo para <br class="hidden sm:inline"/>
+                    <span class="gradient-text">Cobranzas, Ventas y Rutas</span>
+                </h1>
+
+                <!-- SUBHEADING -->
+                <p class="text-lg sm:text-xl text-slate-400 font-normal mb-10 max-w-3xl mx-auto leading-relaxed">
+                    Maximiza la recaudación de tu empresa en tiempo real. Control total para Administradores, App Móvil Offline para Cobradores en calle, Logística con evidencia fotográfica y WhatsApp Bot automático.
+                </p>
+
+                <!-- CTA BUTTONS -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="https://osthi-pro.onrender.com/" target="_blank" class="w-full sm:w-auto gradient-btn px-8 py-4 rounded-2xl font-bold text-lg text-white flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>Probar Gratis Ahora</span>
+                    </a>
+                    <a href="#funcionalidades" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-lg text-slate-300 bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <span>Ver Demo en Acción</span>
+                        <i class="fa-solid fa-circle-play text-blue-400"></i>
+                    </a>
+                </div>
+
+                <!-- KEY HIGHLIGHTS STRIP -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-sm">
+                        <div class="text-emerald-400 text-xl font-bold mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-wifi-slash text-sm"></i> Modo Offline
+                        </div>
+                        <p class="text-xs text-slate-400">Cobrá en la calle sin consumir datos ni señal de internet.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-sm">
+                        <div class="text-blue-400 text-xl font-bold mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-sm"></i> Multi-Tenant
+                        </div>
+                        <p class="text-xs text-slate-400">Base de datos aislada y 100% blindada para tu negocio.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-sm">
+                        <div class="text-purple-400 text-xl font-bold mb-1 flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Bot Automático
+                        </div>
+                        <p class="text-xs text-slate-400">Avisos por WhatsApp con IA y protección anti-baneo.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/50 backdrop-blur-sm">
+                        <div class="text-amber-400 text-xl font-bold mb-1 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-pie text-sm"></i> Scoring Crediticio
+                        </div>
+                        <p class="text-xs text-slate-400">Evalúa el riesgo de clientes antes de autorizar ventas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MOCKUP / DASHBOARD PREVIEW -->
+            <div class="mt-16 relative gradient-border shadow-2xl hidden md:block">
+                <div class="glass-card rounded-[15px] p-4 sm:p-6 overflow-hidden">
+                    <!-- TOP BAR MOCKUP -->
+                    <div class="flex items-center justify-between border-b border-slate-700/60 pb-4 mb-6">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-mono text-slate-400 ml-2">osthi-pro.onrender.com/dashboard</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-slate-400">
+                            <span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded-md font-semibold">● Estado: Activo</span>
+                            <span class="hidden sm:inline">Empresa: Demo Comercial</span>
+                        </div>
+                    </div>
+
+                    <!-- MOCKUP CONTENT GRID -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- STAT CARDS -->
+                        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/60 flex flex-col justify-between">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs text-slate-400 font-medium">Recaudación del Día</span>
+                                    <h3 class="text-2xl font-bold text-white mt-1">$ 485.000,00</h3>
+                                </div>
+                                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                                    <i class="fa-solid fa-wallet text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+                                <span>Efectividad de Cobro:</span>
+                                <span class="font-bold text-emerald-400">92.4%</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/60 flex flex-col justify-between">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs text-slate-400 font-medium">Capital en Calle (Activo)</span>
+                                    <h3 class="text-2xl font-bold text-white mt-1">$ 3.240.000,00</h3>
+                                </div>
+                                <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl">
+                                    <i class="fa-solid fa-chart-line text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+                                <span>Clientes Activos:</span>
+                                <span class="font-bold text-white">412 Clientes</span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-700/60 flex flex-col justify-between">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="text-xs text-slate-400 font-medium">Scoring Crediticio IA</span>
+                                    <h3 class="text-2xl font-bold text-emerald-400 mt-1">APROBADO (95/100)</h3>
+                                </div>
+                                <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl">
+                                    <i class="fa-solid fa-brain text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-800">
+                                <span>Analizado:</span>
+                                <span class="text-slate-300">Sin ausencias graves</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLE MOCKUP PREVIEW -->
+                    <div class="mt-6 p-4 rounded-2xl bg-slate-900/90 border border-slate-800 overflow-x-auto">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Últimos Movimientos en Tiempo Real (Ruta Calle)</span>
+                            <span class="text-[11px] text-blue-400 font-mono">Sincronización Automática</span>
+                        </div>
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="text-slate-400 border-b border-slate-800">
+                                    <th class="pb-2">Cliente</th>
+                                    <th class="pb-2">Zona</th>
+                                    <th class="pb-2">Cobrador</th>
+                                    <th class="pb-2">Monto</th>
+                                    <th class="pb-2">Método</th>
+                                    <th class="pb-2">Estado Audit</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-300">
+                                <tr>
+                                    <td class="py-2.5 font-semibold text-white">Carlos Gómez</td>
+                                    <td>Zona Centro</td>
+                                    <td>Juan Perez</td>
+                                    <td class="text-emerald-400 font-bold">$ 15.000,00</td>
+                                    <td>Efectivo</td>
+                                    <td><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Aprobado</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 font-semibold text-white">María Fernandez</td>
+                                    <td>Zona Norte</td>
+                                    <td>Lucas R.</td>
+                                    <td class="text-emerald-400 font-bold">$ 22.500,00</td>
+                                    <td>Transferencia</td>
+                                    <td><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Aprobado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUNCIONALIDADES PRINCIPALES -->
+    <section id="funcionalidades" class="py-20 relative bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Potencia Absoluta</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Todo lo que tu empresa necesita para escalar sin perder control</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- FEATURE 1 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-blue-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">App PWA Híbrida e Instalable</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Funciona en cualquier celular (Android o iOS) y PC sin pasar por las tiendas de aplicaciones. Se instala con un toque y mantiene la sesión activa.
+                    </p>
+                </div>
+
+                <!-- FEATURE 2 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-emerald-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-wifi-slash"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Cobranza 100% Offline</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Tus cobradores pueden trabajar en zonas sin señal de internet. Los pagos y ausentes se guardan localmente y se envían a la nube automáticamente al recuperar conexión.
+                    </p>
+                </div>
+
+                <!-- FEATURE 3 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-purple-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">WhatsApp SmartBot con IA</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Envío de recordatorios automáticos con tecnología Spintax (mensajes variados), retrasos aleatorios anti-baneo y corrector de texto asistido por IA.
+                    </p>
+                </div>
+
+                <!-- FEATURE 4 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-amber-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-amber-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Refinanciación de Deudas</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Recalcula cuotas e intereses de clientes atrasados en segundos. Actualiza saldos pendientes manteniendo el historial de pagos anterior intacto.
+                    </p>
+                </div>
+
+                <!-- FEATURE 5 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-rose-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-rose-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Evidencia Fotográfica y GPS</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        El equipo de reparto captura fotos del frente de la vivienda, notas firmadas y ubicación GPS exacta para blindar cada entrega ante reclamos.
+                    </p>
+                </div>
+
+                <!-- FEATURE 6 -->
+                <div class="glass-card p-8 rounded-2xl hover:border-indigo-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                        <i class="fa-solid fa-shield-cat"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Seguridad SaaS Multi-Tenant</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Cada empresa cuenta con su propio esquema privado de base de datos PostgreSQL, garantizando aislamiento total, encriptación bcrypt y máxima privacidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS (ACTUALIZADO CON TU HISTORIA) -->
+    <section id="quienes-somos" class="py-24 relative overflow-hidden">
+        <!-- Glow effect behind this section -->
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-96 h-96 bg-purple-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2">
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-3">Desde Santa Fe Capital</h2>
+                    <h3 class="text-4xl sm:text-5xl font-black text-white mb-6 leading-tight">Conocemos el rubro desde adentro. <br>Por eso creamos <span class="gradient-text">Osthi Pro.</span></h3>
+                    
+                    <div class="space-y-5 text-slate-300 text-lg leading-relaxed mb-8">
+                        <p>
+                            Osthi Pro no es un sistema inventado en una oficina por gente que nunca pisó la calle. Nació en <strong>Santa Fe Capital</strong>, fruto de años de experiencia trabajando tanto de <strong>administrador</strong> como de <strong>cobrador</strong> en grandes empresas del rubro. Conocemos el negocio de memoria y sabemos exactamente lo que se sufre día a día.
+                        </p>
+                        <p>
+                            Desarrollamos esta herramienta por un motivo claro: <strong>decir basta</strong>. Basta de no encontrar el domicilio del cliente. Basta de adivinar cuál es la casa. Ahora, el repartidor registra la entrega con precisión, y el cobrador recibe esos mismos datos exactos al instante para no perder tiempo.
+                        </p>
+                        <p>
+                            Además, le devolvemos el poder a la oficina: el administrador puede <strong>controlar cada cobro y cada entrega</strong> en tiempo real, gestionar reclamos sin volverse loco y solucionarlos directamente en conjunto con el repartidor. Todo integrado en un solo lugar.
+                        </p>
+                    </div>
+
+                    <a href="https://instagram.com/osthi.pro" target="_blank" class="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-purple-600/10 border border-purple-500/30 text-purple-400 hover:bg-purple-600 hover:text-white hover:border-purple-600 transition-all font-semibold">
+                        <i class="fa-brands fa-instagram text-2xl"></i>
+                        <span>Conócenos más en @osthi.pro</span>
+                    </a>
+                </div>
+                
+                <div class="lg:w-1/2 w-full relative">
+                    <!-- Marco decorativo de imagen humana -->
+                    <div class="relative rounded-2xl p-2 bg-gradient-to-tr from-slate-800 to-slate-700/50 border border-slate-700/80 shadow-2xl shadow-purple-900/20 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                        <!-- IMAGEN DEL EQUIPO O COBRADOR -->
+                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Personas trabajando con Osthi Pro" class="w-full h-auto rounded-xl grayscale-[20%] hover:grayscale-0 transition-all duration-500">
+                        
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-6 -left-6 glass-card px-6 py-4 rounded-2xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-white font-bold text-sm">Cero Pérdidas</p>
+                                <p class="text-slate-400 text-xs">Ubicación y datos exactos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROLES Y MODULOS -->
+    <section id="roles" class="py-20 relative bg-slate-900/40 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-2">Diseñado para tu Equipo</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Un módulo especializado para cada rol en tu negocio</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- ROL ADMIN -->
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-l-blue-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Módulo Administrador</h3>
+                            <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Control Central & Analítica</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1"></i> Dashboard financiero con ingresos netos, egresos y capital en calle.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1"></i> Auditoría de caja diaria y aprobación de pagos realizados por los cobradores.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1"></i> Mapa y analítica detallada por localidades y barrios con mayor rentabilidad.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1"></i> Generación e impresión de planillas de hoja de ruta en formato limpio.</li>
+                    </ul>
+                </div>
+
+                <!-- ROL COBRADOR -->
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-l-emerald-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-600 flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-person-biking"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">App Móvil para Cobradores</h3>
+                            <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Optimizado para Calle con Pulgar</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> Interfaz ultra rápida con barra de navegación inferior para uso ágil.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> Filtro inteligente de rutas por días (Lunes a Domingo), impagos y cobranza diaria.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> Registro de pagos parciales/totales y marca rápida de "Ausente" sin internet.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1"></i> Resumen del día con porcentaje de efectividad de cobranza.</li>
+                    </ul>
+                </div>
+
+                <!-- ROL REPARTO -->
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-l-purple-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-purple-600 flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-truck-ramp-box"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Módulo Logística & Reparto</h3>
+                            <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">Entregas & Cobro de Entrega</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1"></i> Reordenamiento de ruta de entregas mediante Drag & Drop fácil.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1"></i> "Magia de Entrega": Al entregar, cobra el anticipo y transforma la venta en cliente oficial.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1"></i> Registro de rechazos de pedidos con motivo obligatorio para reclamos.</li>
+                    </ul>
+                </div>
+
+                <!-- ROL VENTAS -->
+                <div class="glass-card p-8 rounded-3xl border-l-4 border-l-amber-500">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-amber-600 flex items-center justify-center text-white text-xl">
+                            <i class="fa-solid fa-chart-line-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">Módulo de Ventas & Credit Scoring</h3>
+                            <span class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Evaluación de Riesgo Crediticio</span>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300 text-sm">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-amber-400 mt-1"></i> Evaluador inteligente de riesgo (Scoring de 0 a 100) antes de autorizar créditos.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-amber-400 mt-1"></i> Carga de nuevos pedidos enviándolos directamente a la sala de espera de repartos.</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-amber-400 mt-1"></i> Seguimiento de pedidos y reclamos de clientes en estado pendiente.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="py-20 bg-slate-900 border-y border-slate-800 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Simplicidad Extrema</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Comienza en menos de 2 minutos</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center relative">
+                    <div class="w-16 h-16 rounded-2xl bg-blue-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/30">1</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Registra tu Empresa</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Crea tu cuenta de prueba en la plataforma. Tu base de datos aislada se genera automáticamente.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 rounded-2xl bg-purple-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-500/30">2</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Crea tus Usuarios</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Asigna permisos y zonas a tu personal (Administradores, Cobradores, Repartidores y Vendedores).</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-emerald-500/30">3</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Sal a la Calle o Vende</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Opera desde el celular sin preocuparte por la conexión. Registra cuotas, entregas y ausencias.</p>
+                </div>
+
+                <div class="text-center relative">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-600 text-white font-black text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-amber-500/30">4</div>
+                    <h3 class="text-lg font-bold text-white mb-2">Analiza y Cobra</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">Controla la caja diaria, audita el dinero ingresado y automatiza avisos por WhatsApp con IA.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABLA DE PLANES -->
+    <section id="planes" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Precios Transparentes</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Elige el plan ideal para el tamaño de tu cartera</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- PLAN FREE -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-slate-500 transition-all">
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Plan Inicial</span>
+                        <h3 class="text-2xl font-black text-white mt-2 mb-1">Plan Free</h3>
+                        <p class="text-xs text-slate-400 mb-6">Para emprendedores o pruebas iniciales.</p>
+                        <div class="text-4xl font-black text-white mb-6">$ 0 <span class="text-xs font-normal text-slate-400">/ siempre</span></div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Hasta 100 Clientes Activos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 1 Usuario Administrador</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Registro de Pagos e Historial</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> App Móvil PWA</li>
+                        </ul>
+                    </div>
+                    <a href="https://osthi-pro.onrender.com/" target="_blank" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold text-xs text-center text-white transition-colors">
+                        Comenzar Gratis
+                    </a>
+                </div>
+
+                <!-- PLAN BASICO -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-blue-500 transition-all relative">
+                    <div>
+                        <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">Más Popular</span>
+                        <h3 class="text-2xl font-black text-white mt-2 mb-1">Plan Básico</h3>
+                        <p class="text-xs text-slate-400 mb-6">Para cobradores y pymes pequeñas.</p>
+                        <div class="text-4xl font-black text-white mb-6">$ 99.000 <span class="text-xs font-normal text-slate-400">/ mes</span></div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Hasta 1.000 Clientes Activos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Usuarios e Inicios Ilimitados</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Módulo de Reparto & Fotos GPS</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Modo 100% Offline para Calle</li>
+                        </ul>
+                    </div>
+                    <a href="https://osthi-pro.onrender.com/" target="_blank" class="w-full py-3 rounded-xl gradient-btn font-bold text-xs text-center text-white shadow-lg shadow-blue-500/30">
+                        Probar Ahora
+                    </a>
+                </div>
+
+                <!-- PLAN PROFESIONAL -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-purple-500 transition-all border-purple-500/40">
+                    <div>
+                        <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">Crecimiento</span>
+                        <h3 class="text-2xl font-black text-white mt-2 mb-1">Profesional</h3>
+                        <p class="text-xs text-slate-400 mb-6">Empresas comerciales con varias zonas.</p>
+                        <div class="text-4xl font-black text-white mb-6">$ 150.000 <span class="text-xs font-normal text-slate-400">/ mes</span></div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Hasta 3.000 Clientes Activos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Scoring Crediticio de Clientes</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Bot WhatsApp SmartBot con IA</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-purple-400"></i> Analítica Detallada por Localidad</li>
+                        </ul>
+                    </div>
+                    <a href="https://osthi-pro.onrender.com/" target="_blank" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-xs text-center text-white transition-colors">
+                        Probar Ahora
+                    </a>
+                </div>
+
+                <!-- PLAN ULTRA -->
+                <div class="glass-card p-6 rounded-3xl flex flex-col justify-between hover:border-emerald-500 transition-all">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Sin Límites</span>
+                        <h3 class="text-2xl font-black text-white mt-2 mb-1">Plan Ultra</h3>
+                        <p class="text-xs text-slate-400 mb-6">Grandes financieras y distribuidores.</p>
+                        <div class="text-4xl font-black text-white mb-6">$ 300.000 <span class="text-xs font-normal text-slate-400">/ mes</span></div>
+                        <ul class="space-y-3 text-xs text-slate-300 mb-8">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Clientes Ilimitados (5.000+)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Todo Incluido sin Restricciones</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Soporte VIP Directo por WhatsApp</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Respaldo de Base de Datos Dedicado</li>
+                        </ul>
+                    </div>
+                    <a href="https://osthi-pro.onrender.com/" target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-xs text-center text-white transition-colors">
+                        Probar Ahora
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FREQUENTLY ASKED QUESTIONS -->
+    <section id="faq" class="py-20 bg-slate-900/50 border-t border-slate-800 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-2">Transparencia Total</h2>
+                <p class="text-3xl font-extrabold text-white">Preguntas Frecuentes</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-white text-base">
+                        <span>¿Necesito descargar la App desde Google Play Store o App Store?</span>
+                        <i class="fa-solid fa-chevron-down text-blue-400 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer text-slate-400 text-sm mt-3 leading-relaxed">
+                        No. Osthi Pro es una PWA (Progressive Web App). Puedes instalarla directamente desde tu navegador en cualquier teléfono Android, iPhone o PC. Se actualiza automáticamente sin ocupar espacio pesado en la memoria del celular.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-white text-base">
+                        <span>¿Qué pasa si mis cobradores no tienen señal o se quedan sin datos en la calle?</span>
+                        <i class="fa-solid fa-chevron-down text-blue-400 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer text-slate-400 text-sm mt-3 leading-relaxed">
+                        El sistema fue diseñado especialmente para operar en la calle. Tus cobradores pueden cobrar, marcar ausentes y registrar observaciones totalmente offline. En cuanto el teléfono detecta señal o Wi-Fi, los datos se sincronizan solos con el servidor.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-white text-base">
+                        <span>¿Cómo se garantiza la privacidad de los datos de mi negocio?</span>
+                        <i class="fa-solid fa-chevron-down text-blue-400 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer text-slate-400 text-sm mt-3 leading-relaxed">
+                        Utilizamos una arquitectura SaaS Multi-Tenant estricta. Cada empresa registrada posee su propio esquema aislado dentro de la base de datos PostgreSQL (`empresa_id`). Ninguna otra empresa puede ver o acceder a tus clientes o métricas.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center font-bold text-white text-base">
+                        <span>¿Cómo puedo probar el sistema ahora mismo?</span>
+                        <i class="fa-solid fa-chevron-down text-blue-400 transition-transform"></i>
+                    </div>
+                    <div class="faq-answer text-slate-400 text-sm mt-3 leading-relaxed">
+                        Solo debes hacer clic en cualquiera de los botones de "Probar Ahora" o ingresar a <a href="https://osthi-pro.onrender.com/" target="_blank" class="text-blue-400 underline">https://osthi-pro.onrender.com/</a>, registrar el nombre de tu empresa y comenzarás a utilizar el plan Free de inmediato sin tarjeta de crédito.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="glass-card p-10 sm:p-16 rounded-3xl border border-blue-500/30 relative">
+                <div class="glow-effect top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mb-6">¿Listo para duplicar la eficiencia de tu cobranza?</h2>
+                <p class="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl mx-auto">
+                    Unete a las empresas que ya digitalizaron sus rutas, automatizaron sus recordatorios y recuperaron el control de su caja diaria.
+                </p>
+                <a href="https://osthi-pro.onrender.com/" target="_blank" class="gradient-btn inline-flex items-center gap-3 px-10 py-5 rounded-2xl font-black text-lg text-white shadow-xl shadow-blue-600/40">
+                    <span>PROBAR AHORA EN OSTHI PRO</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-800/80 text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                
+                <!-- ICONO EN FOOTER (FAVICON) -->
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold overflow-hidden bg-white/5">
+                    <img src="https://i.ibb.co/fVT1HXSr/Dise-o-sin-t-tulo-10.png" alt="Icono Osthi Pro" class="w-full h-full object-cover">
+                </div>
+                
+                <div>
+                    <span class="font-bold text-white text-sm">OSTHI PRO</span>
+                    <p class="text-[11px] text-slate-500">Gestión de Cobranzas, Ventas & Logística Multi-Tenant SaaS</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://instagram.com/osthi.pro" target="_blank" class="hover:text-purple-400 transition-colors flex items-center gap-1.5 text-sm font-semibold">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                    <span>@osthi.pro</span>
+                </a>
+                <span class="text-slate-700 hidden sm:inline">|</span>
+                <a href="https://osthi-pro.onrender.com/" target="_blank" class="hover:text-white transition-colors">Registro</a>
+                <a href="https://osthi-pro.onrender.com/" target="_blank" class="hover:text-white transition-colors">Iniciar Sesión</a>
+            </div>
+            <p>© 2026 Osthi Pro. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- FAQ ACCORDION SCRIPT -->
+    <script>
+        function toggleFaq(element) {
+            const answer = element.querySelector('.faq-answer');
+            const icon = element.querySelector('i');
+            const isOpen = answer.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(el => el.classList.remove('open'));
+            document.querySelectorAll('.glass-card i.fa-chevron-down').forEach(el => el.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                answer.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
